@@ -23,7 +23,7 @@ export function searchProducts(searchTerm){
     const results = products.filter(product => product.name.toLowerCase().includes(searchTerm.toLowerCase()));
     if(results.length > 0){
         results.forEach(product => { 
-            if(product.available){
+            if(product.stock >0 ){
                 console.log(`Product found: ${product.name} Price: ₹${product.price} (In Stock)`);
             }
             else{

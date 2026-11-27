@@ -2,26 +2,26 @@ export const products =[
     {
         name: "Linen Curtains",
         price: 2500,
-        available: true
+        stock: 25
     },
     {
         name: "Blue Bedsheets",
         price: 1800,
-        available: false
+        stock: 0
     },
     {
         name: "Luxury Blinds",
         price: 4500,
-        available: true
+        stock: 3
     },
     {
         name: "Designer Wallpapers",
         price: 1200,
-        available: true
+        stock: 2
     },
     {
         name: "Premium Curtains",
         price: 3000,
-        available: true
+        stock: 12
     }
 ];
