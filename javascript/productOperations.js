@@ -5,8 +5,14 @@ export function addProduct(product){
         console.log("Invalid product details!");
         return;
     }
-    products.push(product);
-    console.log("Product added successfully!");
+    else if(products.find(productts => productts.name.toLowerCase() === product.name.toLowerCase())){
+        console.log("Product already exists!");
+        return;
+    }
+    else{
+        products.push(product);
+        console.log("Product added successfully!");
+    }
 }
 
 export function removeProduct(productName){
