@@ -1,7 +1,7 @@
 import { products } from "./products.js";
 
 export function addProduct(product){
-    if(!product || typeof product.name !== "string" || !product.name.trim() || !Number.isFinite(product.price) ||product.price<=0 || typeof product.available !== "boolean"){
+    if(!product || typeof product.name !== "string" || !product.name.trim() || !Number.isFinite(product.price) ||product.price<=0 || !Number.isFinite(product.stock) || product.stock<0 ){
         console.log("Invalid product details!");
         return;
     }
@@ -51,4 +51,30 @@ export function updateProductPrice(productName, newPrice){
 
 export function sortProductsByPrice(){
     return [...products].sort((a,b) => a.price - b.price);
+}
+
+export function purchaseProduct(productName, quantity){
+    if(quantity <= 0 || !Number.isInteger(quantity) || typeof productName !== "string" || !productName.trim()){
+        console.log("Product invalid quantity or invalid name!");
+        return;
+    }
+    const purchasedProduct = products.find(product => {
+        return product.name.toLowerCase() === productName.toLowerCase()
+    });
+    if(purchasedProduct){
+        if(purchasedProduct.stock >= quantity){
+            purchasedProduct.stock -= quantity;
+            console.log(`Purchase successful! Total cost: ₹${purchasedProduct.price * quantity}`);
+        }
+        else if(purchasedProduct.stock === 0){
+            console.log("Product is out of stock!");
+        }
+        else{
+            console.log(`Insufficient stock! Only ${purchasedProduct.stock} units available.`);
+        }
+    }
+    else{
+        console.log("Product not found!");
+    }
+    
 }

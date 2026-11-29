@@ -1,5 +1,5 @@
 //Nivara Catalogue
- import { calculateInventoryValue , calculateAvailableInventoryValue, calculateUnavailableInventoryValue} from "./inventory.js";
+ import { calculateInventoryValue , calculateAvailableInventoryValue, getLowStockProducts, getOutOfStockProducts, getOutOfStockCount, getTotalProductCount, getAvailableProducts, getAvailableProductCount } from "./inventory.js";
 
  import {products} from "./products.js";
 
@@ -10,12 +10,12 @@ import calculateFinalPrice from "./pricing.js";
 const newProduct = {
     name : "Sofa",
     price: 2500,
-    available: true
+    stock: 5
 }
 const newProduct2 = {
     name : "Velvet Curtains",
     price: 3500,
-    available: true
+    stock: 10
 }
 addProduct(newProduct);
 addProduct(newProduct2);
@@ -26,13 +26,17 @@ searchProducts("curtains");
 searchProducts("BLINDS");
 searchProducts("sofa");
 updateProductPrice("Luxury Blinds", 4800);
-addProduct({ name: "   ", price: 2000, available: true });
-addProduct({ name: "Silk Curtains", price: "hello", available: true });
-addProduct({ name: "Cotton Bedsheets", price: 2200, available: true });
+addProduct({ name: "   ", price: 2000, stock: 5 });
+addProduct({ name: "Silk Curtains", price: "hello", stock: 5 });
+addProduct({ name: "Cotton Bedsheets", price: 2200, stock: 8 });
 addProduct();
 console.log(products);
 console.log(`Total Inventory Value: ₹${calculateInventoryValue()}`);
 console.log(`Available Inventory Value: ₹${calculateAvailableInventoryValue()}`);
-console.log(`Unavailable Inventory Value: ₹${calculateUnavailableInventoryValue()}`);
+console.log(`Low Stock Products:`, getLowStockProducts(5));
+console.log(`Out of Stock Products:`, getOutOfStockProducts());
+console.log(`Out of Stock Count: ${getOutOfStockCount()}`);
+console.log(`Total Product Count: ${getTotalProductCount()}`);
+console.log(`Available Product Count: ${getAvailableProductCount()}`);
 const sortedProducts = sortProductsByPrice();
 sortedProducts.forEach(product => console.log(`Product: ${product.name} Price: ₹${product.price}`));
