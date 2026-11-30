@@ -1,15 +1,16 @@
 import { products } from "./products.js";
 
 export function addProduct(product){
-    if(!product || typeof product.name !== "string" || !product.name.trim() || !Number.isFinite(product.price) ||product.price<=0 || !Number.isFinite(product.stock) || product.stock<0 ){
+    if(!product || typeof product.name !== "string" || !product.name.trim() || !Number.isFinite(product.price) ||product.price<=0 || !Number.isInteger(product.stock) || product.stock<0 ){
         console.log("Invalid product details!");
         return;
     }
-    else if(products.find(productts => productts.name.toLowerCase() === product.name.toLowerCase())){
+    else if(products.find(existingProduct => existingProduct.name.toLowerCase() === product.name.toLowerCase())){
         console.log("Product already exists!");
         return;
     }
     else{
+        product.id = generateProductId();
         products.push(product);
         console.log("Product added successfully!");
     }
@@ -82,5 +83,23 @@ export function purchaseProduct(productName, quantity){
     else{
         console.log("Product not found!");
     }
+    
+}
+
+export function findProductById(productId) {
+    return products.find(product => product.id === productId);
+}
+
+export function generateProductId() {
+    let productCount = 0;
+    products.forEach(product => {
+        if(Number(product.id.slice(3))>productCount){
+            productCount = Number(product.id.slice(3));
+        }
+    });
+    return `NIV${String(productCount+1).padStart(3,'0')}`;
+}
+
+export function getProductsByCategory(category){
     
 }

@@ -39,3 +39,21 @@ const newProduct2 = {
     stock: 10
 }
 displayInventorySummary();
+addProduct({
+    id: "NIV006",
+    name: "Velvet Curtains",
+    price: 3500,
+    stock: 10
+});
+addProduct({
+    id: "NIV001",
+    name: "Cotton Bedsheets",
+    price: 2000,
+    stock: 5
+});
+addProduct({
+    id: "NIV007",
+    name: "Silk Curtains",
+    price: -500,
+    stock: 5
+});
