@@ -1,7 +1,7 @@
 import { products } from "./products.js";
 
 export function addProduct(product){
-    if(!product || typeof product.name !== "string" || !product.name.trim() || !Number.isFinite(product.price) ||product.price<=0 || !Number.isInteger(product.stock) || product.stock<0 ){
+    if(!product || typeof product.name !== "string" || !product.name.trim() || typeof product.category !== "string" || !product.category.trim() || !Number.isFinite(product.price) ||product.price<=0 || !Number.isInteger(product.stock) || product.stock<0 ){
         console.log("Invalid product details!");
         return;
     }
@@ -101,5 +101,17 @@ export function generateProductId() {
 }
 
 export function getProductsByCategory(category){
-    
+    const categoryProducts = products.filter(product => product.category.toLowerCase() === category.toLowerCase());
+    if(categoryProducts.length > 0){
+        return categoryProducts;
+    }
+    return [];
+}
+
+export function getProductsByPriceRange(minPrice, maxPrice){
+    if(minPrice > maxPrice || !Number.isFinite(minPrice) || !Number.isFinite(maxPrice) || minPrice < 0 || maxPrice < 0){
+        console.log("Invalid price range!");
+        return [];
+    }
+    return products.filter(product => product.price>= minPrice && product.price<=maxPrice);
 }
