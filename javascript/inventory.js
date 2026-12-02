@@ -34,6 +34,7 @@ export function getAvailableProducts(){
 export function getAvailableProductCount(){
     return getAvailableProducts().length;
 }
+
 console.log("Threshold 5:", getLowStockProducts(5));
 console.log("Threshold 3:", getLowStockProducts(3));
 console.log("Out of Stock:", getOutOfStockProducts());
