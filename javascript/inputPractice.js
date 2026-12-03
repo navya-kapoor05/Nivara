@@ -1,4 +1,19 @@
-let userName = prompt("What is your name?");
+let heading = document.getElementById("main-heading");
+console.log(heading);
+
+heading.innerHTML = "<span>Nivara</span>";
+
+let products = document.querySelectorAll(".product-name");
+console.log(products);
+
+products.forEach((product) =>{
+    product.textContent = "Nivara Collection";
+});
+
+let newProduct = document.createElement("h2");
+newProduct.textContent = "New Product";
+document.body.appendChild(newProduct);
+/*let userName = prompt("What is your name?");
 if (userName && userName.trim() !== "") {
     console.log(`Welcome to Nivara, ${userName}!`);
 }
@@ -37,3 +52,4 @@ let productName = prompt("Enter the product name you want to add");
         }
     }
 
+*/
